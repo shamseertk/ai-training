@@ -85,7 +85,7 @@ dependencies = [
     "langchain==1.1.0",
     "langchain-classic==1.0.0",
     "langchain-community==0.4.1",
-    "langchain-core==1.1.0",
+    "langchain-core==1.1.2",
     "langchain-experimental==0.4.0",
     "langchain-groq>=1.1.1",
     "langchain-huggingface==1.1.0",
@@ -230,6 +230,8 @@ dependencies = [
     "yarl==1.22.0",
     "zipp==3.23.0",
     "zstandard==0.25.0",
+    "langchain-google-vertexai>=3.1.1",
+    "langchain-google-genai==4.0.0",
 ]
 
 [tool.uv.workspace]
