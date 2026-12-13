@@ -18,4 +18,12 @@ Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) in the environment before running `ai
 
 ## Gemini LangGraph calculator notebook
 
-Set `GEMINI_API_KEY` (or `GOOGLE_API_KEY`) before running `ai-google-adk-calc-agent-langgraph.ipynb`. It uses `ChatGoogleGenerativeAI` with `vertexai=False` to call the Gemini Developer API directly. The native integration preserves Gemini thought signatures across function-call/tool-result turns; the OpenAI-compatible chat endpoint does not preserve the metadata required by Gemini models for those tool calls. Install the project dependencies with `uv sync` before running the notebook.
+The calculator notebook demonstrates a tool-using agent built with LangGraph and Gemini. To run it:
+
+1. Install the project dependencies with `uv sync`.
+2. Set `GEMINI_API_KEY` or `GOOGLE_API_KEY` in the environment (the notebook also loads a local `.env` file).
+3. Run the notebook cells from top to bottom.
+
+The notebook uses `ChatGoogleGenerativeAI` with `vertexai=False`, so it calls the Gemini Developer API directly and does not require a Google Cloud project. Its native integration preserves Gemini thought signatures across function-call/tool-result turns; the OpenAI-compatible chat endpoint can drop this metadata and trigger Gemini's missing-`thought_signature` error.
+
+The example defines calculator tools, stores messages and model-call counts in LangGraph state, routes tool calls to the calculator node, and demonstrates both a full invocation and streamed node updates.
